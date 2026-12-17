@@ -5,6 +5,7 @@ import NightShift from "../components/NightShift";
 
 const sections = ["Hello", "Repositories", "Languages", "Skills", "Math room"];
 const repos = [
+ {name:"RescueTwin",repo:"RescueTwin",owner:"namerror",tag:"Rehearse the rescue",description:"Built with my team at HackPrinceton: a search-and-rescue simulation using building digital twins, robot navigation and AI-assisted perception.",stack:"Python · Three.js · YOLO",drawing:"orbit" as const,tone:"peach"},
  {name:"HLPR",repo:"HLPR-Project-1",tag:"A home for your classes",description:"Course sections, class conversations, shared tasks and a living syllabus for Hunter students.",stack:"Next.js · Supabase",drawing:"laptop" as const,tone:"mint"},
  {name:"Strategy Lab",repo:"strategy-lab",tag:"An experiment in evaluation",description:"A synthetic-data demo that checks AI-generated backtests for future-data leakage and tries a bounded repair.",stack:"Python · Daytona · Arize",drawing:"orbit" as const,tone:"peach"},
  {name:"NeetCode",repo:"neetcode-submissions",tag:"Working through the fundamentals",description:"My data structures and algorithms practice, collected as I learn.",stack:"Algorithms · Problem solving",drawing:"orbit" as const,tone:"blue"},
@@ -71,8 +72,8 @@ export default function Page() {
            <div className="repo-title"><span className="page-kicker">02 — FROM MY GITHUB</span><h3 className="hand">A few things<br/>I’ve been making.</h3><p>Pull a thread. See where it goes.</p></div>
            <InkDrawing kind="hand" className="repo-hand"/>
            <div ref={strip} className="repo-strip" tabIndex={0} aria-label="Scroll through repositories">
-             {repos.map((repo,i)=><a className={`repo-cutout ${repo.tone}`} key={repo.repo} href={`https://github.com/Temitayo-Babarinde/${repo.repo}`} target="_blank" rel="noreferrer">
-               <div className="repo-card-top"><span className="repo-avatar">tb.</span><span><b>{repo.name}</b><small>Temitayo-Babarinde</small></span><span className="repo-link-arrow">↗</span></div>
+             {repos.map((repo,i)=><a className={`repo-cutout ${repo.tone}`} key={repo.repo} href={`https://github.com/${"owner" in repo ? repo.owner : "Temitayo-Babarinde"}/${repo.repo}`} target="_blank" rel="noreferrer">
+               <div className="repo-card-top"><span className="repo-avatar">tb.</span><span><b>{repo.name}</b><small>{"owner" in repo ? "HackPrinceton team" : "Temitayo-Babarinde"}</small></span><span className="repo-link-arrow">↗</span></div>
                <div className="repo-poster"><span className="poster-number">0{i+1}</span><span className="poster-name hand">{repo.name}</span><InkDrawing kind={repo.drawing}/><span className="poster-caption hand">{repo.tag}</span></div>
                <p>{repo.description}</p><div className="repo-meta"><span>{repo.stack}</span><span>↗</span></div>
              </a>)}
